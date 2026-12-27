@@ -1,5 +1,5 @@
-const CACHE = "om-reels-studio-v2";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./studio.js"];
+const CACHE = "om-reels-studio-v3";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./studio.js", "./editor.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
   self.skipWaiting();
