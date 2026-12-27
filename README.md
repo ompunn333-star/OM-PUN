@@ -46,3 +46,13 @@ This is an early personal-use build, not a finished commercial platform. It does
 
 ## Security
 Never paste API keys into this chat or into frontend source code. If a key is ever committed, revoke it in the provider console and create a new one.
+
+
+## FreeVideo — local MiniMax H3 option
+
+OM Reels Studio now includes a FreeVideo workflow panel and setup guide for [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo). FreeVideo is an open-source local AI video studio, not a hosted API. Its upstream README describes compatible Windows/Linux NVIDIA systems and Apple-silicon Macs, with a low-memory target around 8 GB VRAM and 16 GB RAM. This is a computer workflow, not Android-native generation.
+
+Use OM Reels Studio to create and export your scene prompts, then generate the shots in FreeVideo on the compatible computer and assemble them in its Edit view. The website currently provides prompt/export handoff only; it does not remotely control FreeVideo or submit local generation jobs.
+
+Important: the application code is Apache-2.0, but the MiniMax H3 model weights have a separate community licence and restrictions. No subscription does not remove hardware, storage, download, electricity or licence requirements. Read [the integration guide](./docs/FREEVIDEO-INTEGRATION.md) and the upstream licence before use.
+
