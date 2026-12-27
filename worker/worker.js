@@ -25,6 +25,7 @@ export default {
     if (origin !== env.APP_ORIGIN && origin !== "http://localhost:8788") return json({error:"Origin not allowed."},403,headers);
     if (request.headers.get("X-App-Access-Code") !== env.APP_ACCESS_CODE) return json({error:"Incorrect app access code."},401,headers);
     const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/api/health") return json({ok:true,provider:"kling-4.5-preview"},200,headers);
     if (request.method === "POST" && url.pathname === "/api/video") {
       let body; try { body = await request.json(); } catch { return json({error:"Invalid JSON."},400,headers); }
       const prompt = String(body.prompt || "").trim();
