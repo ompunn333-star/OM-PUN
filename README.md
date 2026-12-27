@@ -35,7 +35,7 @@ The browser app does **not** store a Kling API key. To enable real generation:
 Kling video generation can consume paid API credits. The local storyboard and project tools do not require an API key. The app does not access a Kling account connected inside ChatGPT; the API bridge uses a separate Kling Developer API key.
 
 ## Limitations
-This is an early personal-use build, not a finished commercial platform. It does not yet provide reference-image upload, automatic character-image generation, a multi-scene render queue, an editor timeline, voice/music generation, or final MP4 assembly. The Kling bridge submits and checks individual text-to-video tasks; generated video URLs should be saved promptly.
+This is an early personal-use build, not a finished commercial platform. It does not yet provide automatic character-image generation, a multi-scene render queue, a full editor timeline, recorded voice/music, or final MP4 assembly. The local editor exports silent WebM from scene stills; the 2D cartoon preset writes prompts but does not automatically draw or animate a complete cartoon. The Kling bridge submits and checks individual text-to-video tasks; generated video URLs should be saved promptly.
 
 ## Official docs
 - [Kling API quick start](https://kling.ai/document-api/quickStart/userManual)
