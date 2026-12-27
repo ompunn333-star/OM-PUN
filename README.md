@@ -15,6 +15,16 @@ A mobile-first, installable storyboard and AI video production planner for cinem
 - Optional secure Kling 4.5 Preview API bridge (Cloudflare Worker)
 - 480p draft default and explicit confirmation before paid generation
 
+## Free-first video workflow
+
+The app includes links to public Wan 2.2 community demos for short image-to-video shots:
+- [NiftyVid — Wan 2.2 image-to-video](https://igorcsis.github.io/nifty-vid/) (public demo; short clips, shared GPU queue, availability can change).
+- [Fast Video Lab — Hugging Face](https://huggingface.co/spaces/aloka307/fast-video-lab) (community demo hub; quotas and availability depend on the upstream Spaces).
+
+Inside the studio, generate a storyboard, choose a scene, copy its motion prompt, upload a matching still image to a public demo, generate the short clip, and download it. Reuse the same character reference image to help maintain consistency. The app does not automate these third-party websites or guarantee their uptime. Public demos may have queues, quotas, upload limits, or disappear. Never upload private or sensitive images to public demos.
+
+Hugging Face Inference Providers are not assumed to be free: current text-to-video documentation requires available provider credits or a paid/purchased allowance. A free account alone does not mean unlimited free video generation. See [Hugging Face text-to-video docs](https://huggingface.co/docs/inference-providers/guides/text-to-video).
+
 ## Real video generation setup
 The browser app does **not** store a Kling API key. To enable real generation:
 1. Follow [worker/README.md](./worker/README.md) to deploy the Cloudflare Worker.
