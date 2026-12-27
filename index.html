@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b12"><meta name="description" content="OM Reels Studio — plan cinematic vertical AI reels.">
+<meta name="theme-color" content="#090b12"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="description" content="OM Reels Studio — plan cinematic vertical AI reels.">
 <title>OM Reels Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#090b12;--panel:#111522;--panel2:#171d2c;--line:#293247;--muted:#9ba6bc;--text:#f4f6fb;--accent:#a78bfa;--cyan:#67e8f9;--green:#86efac}
@@ -52,4 +52,5 @@ $('generate').onclick=makeScenes;$('sample').onclick=()=>{$('idea').value='A you
 $('copy').onclick=async()=>{const text=storyboard.map(s=>'SCENE '+s.number+': '+s.title+'\n'+s.prompt).join('\n\n');try{await navigator.clipboard.writeText(text);$('copy').textContent='Copied!';}catch(e){alert(text)}};
 $('download').onclick=()=>{const data={app:'OM Reels Studio',version:'0.1.0',createdAt:new Date().toISOString(),idea:$('idea').value,genre:$('genre').value,durationSeconds:+$('duration').value,style:$('style').value,format:$('ratio').value,characters:[$('heroName').value,$('otherName').value],continuity:$('continuity').value,scenes:storyboard};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='om-reels-production-brief.json';a.click();URL.revokeObjectURL(url);};
 makeScenes();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
 </script></body></html>
