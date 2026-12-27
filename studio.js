@@ -96,3 +96,26 @@ try{const saved=localStorage.getItem("omrs_project");if(saved){const d=JSON.pars
  if(sceneRoot)new MutationObserver(refresh).observe(sceneRoot,{childList:true,subtree:true});
  refresh();
 })();
+
+
+/* FreeVideo: documented local MiniMax H3 workflow (desktop only; no fake cloud/API controls). */
+(()=>{
+ const panel=document.createElement("section");
+ panel.className="panel section";
+ panel.innerHTML=`
+ <h3>08 / FreeVideo — local MiniMax H3</h3>
+ <p class="muted" style="font-size:12px">A genuinely local, open-source video-generation option for a compatible computer. It is separate from this mobile website.</p>
+ <div class="extra-card">
+  <strong>Run generation on your own computer</strong>
+  <p class="muted" style="font-size:12px">FreeVideo's upstream project describes a target of about 8 GB GPU VRAM and 16 GB system RAM. Supported setups include Windows/Linux with NVIDIA RTX 30-series-or-newer GPUs and Apple-silicon Macs. It will not run directly on an Android phone.</p>
+  <div class="extra-actions">
+   <a class="btn primary" style="text-decoration:none;display:inline-block" href="https://github.com/FlashML-org/FreeVideo" target="_blank" rel="noopener">Open official FreeVideo</a>
+   <a class="btn secondary" style="text-decoration:none;display:inline-block" href="https://github.com/FlashML-org/FreeVideo/releases" target="_blank" rel="noopener">Desktop downloads</a>
+   <a class="btn secondary" style="text-decoration:none;display:inline-block" href="./docs/FREEVIDEO-INTEGRATION.md">Setup & workflow guide</a>
+  </div>
+ </div>
+ <div class="notice"><b>How to use it with this studio:</b> Generate your storyboard here → export the production brief / copy scene prompts → open FreeVideo on the compatible computer → generate clips → assemble them in its Edit view. No subscription is advertised by this project, but model weights, storage, downloads and suitable hardware are still required. The model weights have a separate community licence.</div>
+ <p class="extra-status">Connection status: prompt/export workflow only. No supported FreeVideo local API has been wired into this website, so this panel does not pretend to start GPU jobs remotely.</p>
+ `;
+ document.querySelector("main.shell").append(panel);
+})();
