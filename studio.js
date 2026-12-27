@@ -44,3 +44,55 @@ const scenesNode=document.getElementById("scenes");new MutationObserver(()=>addS
 addSceneButtons();
 try{const saved=localStorage.getItem("omrs_project");if(saved){const d=JSON.parse(saved);if(d.idea)$("idea").value=d.idea;if(d.genre)$("genre").value=d.genre;if(d.duration)$("duration").value=String(d.duration);if(d.style)$("style").value=d.style;if(d.ratio)$("ratio").value=d.ratio;if(d.heroName)$("heroName").value=d.heroName;if(d.otherName)$("otherName").value=d.otherName;if(d.continuity)$("continuity").value=d.continuity;makeScenes();status("Restored your last saved project from this device.");}}catch{}
 })();
+
+
+/* Free-first community video tools. These are independent public services, not hidden paid-plan bypasses. */
+(()=>{
+ const panel=document.createElement("section");
+ panel.className="panel section";
+ panel.innerHTML=`
+ <h3>07 / Free AI video labs</h3>
+ <p class="muted" style="font-size:12px">Use public community demos for short image-to-video shots. They may queue, change, or become unavailable; they are not guaranteed free production APIs.</p>
+ <div class="extra-grid">
+  <div class="extra-card">
+   <strong>Wan 2.2 — NiftyVid</strong>
+   <p class="muted" style="font-size:12px">Animate one still image into a short MP4. The public demo currently caps clips at about 4.5 seconds and may queue.</p>
+   <div class="extra-actions"><a class="btn primary" style="text-decoration:none;display:inline-block" href="https://igorcsis.github.io/nifty-vid/" target="_blank" rel="noopener">Open free image-to-video</a></div>
+  </div>
+  <div class="extra-card">
+   <strong>Wan video demos — Hugging Face</strong>
+   <p class="muted" style="font-size:12px">Try community-hosted Wan demos. Availability and free GPU quota depend on each Space.</p>
+   <div class="extra-actions"><a class="btn secondary" style="text-decoration:none;display:inline-block" href="https://huggingface.co/spaces/aloka307/fast-video-lab" target="_blank" rel="noopener">Open video demo hub</a></div>
+  </div>
+ </div>
+ <div class="extra-card">
+  <label for="freeSceneSelect">CHOOSE A SCENE PROMPT TO COPY</label>
+  <select id="freeSceneSelect"><option value="0">Scene 1</option></select>
+  <div class="extra-actions"><button id="copyFreeScene" class="primary">Copy selected scene prompt</button><button id="copyFreeAll">Copy all scene prompts</button></div>
+  <p class="extra-status" id="freeToolStatus" aria-live="polite">Workflow: create or choose a still character image, open NiftyVid, upload the image, paste the scene motion prompt, generate, then download the MP4.</p>
+ </div>
+ <div class="notice"><b>Important:</b> These public demos are best for short shots, not one-click full-reel rendering. Generate a separate still image for each scene and reuse the same character reference image to improve consistency. Do not upload private or sensitive photos to public demos.</div>
+ `;
+ document.querySelector("main.shell").append(panel);
+ const select=panel.querySelector("#freeSceneSelect");
+ const status=panel.querySelector("#freeToolStatus");
+ const getScenes=()=>Array.isArray(storyboard)?storyboard:[];
+ function refresh(){
+  const list=getScenes();const old=select.value;select.innerHTML="";
+  list.forEach((s,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent="Scene "+s.number+": "+s.title;select.append(o);});
+  if(list.length)select.value=String(Math.min(Number(old)||0,list.length-1));
+ }
+ function sceneText(s){return (s.prompt||"")+" Motion direction: "+(s.visual||"")+" Keep the same character identity, face, hairstyle and clothing as the uploaded reference image. Short cinematic shot, vertical 9:16.";}
+ panel.querySelector("#copyFreeScene").onclick=async()=>{
+  const s=getScenes()[Number(select.value)];if(!s){status.textContent="Generate your storyboard first.";return;}
+  try{await navigator.clipboard.writeText(sceneText(s));status.textContent="Copied Scene "+s.number+". Paste it into the video demo after uploading the matching still image.";}catch{status.textContent=sceneText(s);}
+ };
+ panel.querySelector("#copyFreeAll").onclick=async()=>{
+  const all=getScenes().map(s=>"SCENE "+s.number+" — "+s.title+"\n"+sceneText(s)).join("\n\n");
+  if(!all){status.textContent="Generate your storyboard first.";return;}
+  try{await navigator.clipboard.writeText(all);status.textContent="All scene prompts copied.";}catch{status.textContent="Clipboard unavailable. Use the production brief export to access all prompts.";}
+ };
+ const sceneRoot=document.getElementById("scenes");
+ if(sceneRoot)new MutationObserver(refresh).observe(sceneRoot,{childList:true,subtree:true});
+ refresh();
+})();
