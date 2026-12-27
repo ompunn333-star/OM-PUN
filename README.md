@@ -14,6 +14,8 @@ A mobile-first, installable storyboard and AI video production planner for cinem
 - Local project save, JSON import/export, and PWA offline shell
 - Optional secure Kling 4.5 Preview API bridge (Cloudflare Worker)
 - 480p draft default and explicit confirmation before paid generation
+- Local scene-image editor with preview, silent or soundtrack/voiceover-mixed WebM export
+- Downloadable narration script and optional local audio track
 
 ## Free-first video workflow
 
@@ -35,7 +37,7 @@ The browser app does **not** store a Kling API key. To enable real generation:
 Kling video generation can consume paid API credits. The local storyboard and project tools do not require an API key. The app does not access a Kling account connected inside ChatGPT; the API bridge uses a separate Kling Developer API key.
 
 ## Limitations
-This is an early personal-use build, not a finished commercial platform. It does not yet provide automatic character-image generation, a multi-scene render queue, a full editor timeline, recorded voice/music, or final MP4 assembly. The local editor exports silent WebM from scene stills; the 2D cartoon preset writes prompts but does not automatically draw or animate a complete cartoon. The Kling bridge submits and checks individual text-to-video tasks; generated video URLs should be saved promptly.
+This is an early personal-use build, not a finished commercial platform. It does not yet provide automatic character-image generation, a multi-scene render queue, a full editor timeline, recorded voice/music, or final MP4 assembly. The local editor exports WebM from scene stills, with an optional locally mixed audio track; it does not generate character art or animate characters. The 2D cartoon preset writes prompts but does not automatically draw or animate a complete cartoon. The Kling bridge submits and checks individual text-to-video tasks; generated video URLs should be saved promptly.
 
 ## Official docs
 - [Kling API quick start](https://kling.ai/document-api/quickStart/userManual)
