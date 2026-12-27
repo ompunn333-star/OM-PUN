@@ -53,4 +53,4 @@ $('copy').onclick=async()=>{const text=storyboard.map(s=>'SCENE '+s.number+': '+
 $('download').onclick=()=>{const data={app:'OM Reels Studio',version:'0.1.0',createdAt:new Date().toISOString(),idea:$('idea').value,genre:$('genre').value,durationSeconds:+$('duration').value,style:$('style').value,format:$('ratio').value,characters:[$('heroName').value,$('otherName').value],continuity:$('continuity').value,scenes:storyboard};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='om-reels-production-brief.json';a.click();URL.revokeObjectURL(url);};
 makeScenes();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
-</script></body></html>
+</script><script src="./studio.js"></script></body></html>
