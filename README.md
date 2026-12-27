@@ -56,3 +56,11 @@ Use OM Reels Studio to create and export your scene prompts, then generate the s
 
 Important: the application code is Apache-2.0, but the MiniMax H3 model weights have a separate community licence and restrictions. No subscription does not remove hardware, storage, download, electricity or licence requirements. Read [the integration guide](./docs/FREEVIDEO-INTEGRATION.md) and the upstream licence before use.
 
+
+
+## ComfyUI — local AI creator workflow
+
+The studio includes a ComfyUI handoff panel with official download/workflow links, scene-prompt copying and a ComfyUI production-brief export. ComfyUI is an open-source node-graph engine for local image, video, audio and 3D workflows. Install the official desktop app from https://www.comfy.org/download and see [the local workflow guide](./docs/COMFYUI-LOCAL-WORKFLOW.md).
+
+The ComfyUI project advertises asynchronous weight streaming that can make some large models usable around 4 GB VRAM + 8 GB RAM; this is not a guarantee that every model or high-resolution video workflow will run well at that specification. Model downloads, disk space and suitable hardware are still required. The core can run offline after downloads, but optional partner/API nodes may use hosted services and should be disabled for a local-only workflow. Check individual model licences and whether their workflow is truly local.
+
