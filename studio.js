@@ -119,3 +119,43 @@ try{const saved=localStorage.getItem("omrs_project");if(saved){const d=JSON.pars
  `;
  document.querySelector("main.shell").append(panel);
 })();
+
+
+/* ComfyUI local creator workflow handoff. */
+(()=>{
+ const panel=document.createElement("section");
+ panel.className="panel section";
+ panel.innerHTML=`
+ <h3>09 / ComfyUI — local AI creator</h3>
+ <p class="muted" style="font-size:12px">Use a node-based local AI workflow for image, video, audio and 3D generation on a compatible Windows/macOS computer.</p>
+ <div class="extra-card">
+  <strong>Install the official desktop app</strong>
+  <p class="muted" style="font-size:12px">ComfyUI is open-source and can run offline after model downloads. Optional partner/API nodes may use hosted services, so keep those disabled for a local-only setup.</p>
+  <div class="extra-actions">
+   <a class="btn primary" style="text-decoration:none;display:inline-block" href="https://www.comfy.org/download" target="_blank" rel="noopener">Download ComfyUI</a>
+   <a class="btn secondary" style="text-decoration:none;display:inline-block" href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener">Official GitHub</a>
+   <a class="btn secondary" style="text-decoration:none;display:inline-block" href="https://comfy.org/workflows" target="_blank" rel="noopener">Browse workflows</a>
+   <a class="btn secondary" style="text-decoration:none;display:inline-block" href="./docs/COMFYUI-LOCAL-WORKFLOW.md">Setup guide</a>
+  </div>
+ </div>
+ <div class="extra-card">
+  <strong>Model families to explore</strong>
+  <p class="muted" style="font-size:12px">Images: Flux and Qwen Image. Video: WAN-family workflows and MiniMax H3 audio/video. Audio: MiniMax Music 3. 3D: Hunyuan3D 2.1. Check each workflow's exact model files, hardware needs and licence. Some partner integrations are remote, not local.</p>
+  <div class="extra-actions"><button id="copyComfyPrompts" class="primary">Copy all scene prompts for ComfyUI</button><button id="exportComfyBrief">Export ComfyUI production brief</button></div>
+  <p class="extra-status" id="comfyStatus" aria-live="polite">Ready to hand off your storyboard prompts.</p>
+ </div>
+ <div class="notice"><b>Hardware note:</b> the ComfyUI project advertises techniques that can run some large models around 4 GB VRAM + 8 GB RAM. That is not a guarantee for every video/audio/3D model or acceptable speed. Downloads, disk space, electricity and suitable hardware are still required.</div>
+ <p class="extra-status">Integration status: local prompt/brief export only. This hosted mobile site cannot install or control a GPU app on another computer.</p>
+ `;
+ document.querySelector("main.shell").append(panel);
+ const status=panel.querySelector("#comfyStatus");
+ panel.querySelector("#copyComfyPrompts").onclick=async()=>{
+  const all=(Array.isArray(storyboard)?storyboard:[]).map(s=>"SCENE "+s.number+" — "+s.title+" ("+s.seconds+"s)\n"+s.prompt+"\nMotion: "+s.visual).join("\n\n");
+  if(!all){status.textContent="Generate the storyboard first.";return;}
+  try{await navigator.clipboard.writeText(all);status.textContent="Copied all scene prompts. Paste them into the relevant ComfyUI workflow.";}catch{status.textContent="Clipboard unavailable. Export the production brief instead.";}
+ };
+ panel.querySelector("#exportComfyBrief").onclick=()=>{
+  const data={app:"OM Reels Studio",target:"ComfyUI local workflows",createdAt:new Date().toISOString(),idea:$("idea").value,genre:$("genre").value,durationSeconds:Number($("duration").value),style:$("style").value,format:$("ratio").value,characters:[$("heroName").value,$("otherName").value],continuity:$("continuity").value,scenes:Array.isArray(storyboard)?storyboard:[]};
+  const a=document.createElement("a");const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=url;a.download="om-reels-comfyui-brief.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Downloaded ComfyUI production brief JSON.");
+ };
+})();
