@@ -14,6 +14,8 @@ jobs:
           node-version: 22
       - name: Check browser JavaScript
         run: node --check studio.js
+      - name: Check local editor JavaScript
+        run: node --check editor.js
       - name: Check Worker JavaScript
         run: node --check worker/worker.js
       - name: Check required app files
